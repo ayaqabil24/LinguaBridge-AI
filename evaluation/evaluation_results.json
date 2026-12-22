@@ -1,0 +1,163 @@
+{
+  "chargement_ms": {
+    "detector": 4.49,
+    "mt": 2759.99,
+    "sa": 3842.21
+  },
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "ram_Go": 15.8,
+  "boucle_s": 71.45253960002447,
+  "rss_Mio": 1311,
+  "mediane_ms": {
+    "detection": 172.195,
+    "traduction": 1274.26,
+    "sentiment": 28.165,
+    "pipeline": 1146.76
+  },
+  "p95_ms": {
+    "detection": 441.78,
+    "traduction": 2979.3419999999987,
+    "sentiment": 61.22399999999999,
+    "pipeline": 3187.771999999998
+  },
+  "lot_sequentiel_ms": 32419.99,
+  "changement": 0.08695652173913043,
+  "conservation": 0.9130434782608696,
+  "langue": {
+    "ar": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "de": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "en": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "es": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "eu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "fr": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "it": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "accuracy": 0.9583333333333334,
+    "macro avg": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8214285714285714,
+      "f1-score": 0.836734693877551,
+      "support": 24.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 0.9583333333333334,
+      "f1-score": 0.9761904761904762,
+      "support": 24.0
+    }
+  },
+  "sentiment": {
+    "Neutre": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "Négatif": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Positif": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    }
+  },
+  "priorite": {
+    "Critique": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "Faible": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "Normale": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Élevée": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    }
+  },
+  "sentiment_par_langue": {
+    "ar": 1.0,
+    "de": 1.0,
+    "en": 1.0,
+    "es": 1.0,
+    "fr": 1.0,
+    "it": 1.0
+  }
+}

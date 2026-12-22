@@ -1,0 +1,25 @@
+﻿langue,sentiment,priorite,message
+fr,Positif,Faible,Merci pour la qualité exceptionnelle du produit !
+fr,Neutre,Normale,La commande numéro 42 arrivera vendredi.
+fr,Négatif,Normale,Je déteste cette application qui plante chaque jour.
+fr,Négatif,Critique,Ma carte a subi une fraude ce matin !
+en,Positif,Faible,Thank you for the wonderful customer support!
+en,Neutre,Normale,The package will arrive on Tuesday.
+en,Négatif,Normale,I am disappointed by your terrible service.
+en,Négatif,Élevée,My account is blocked and I cannot work!
+ar,Positif,Faible,شكرا على الخدمة الممتازة والسريعة
+ar,Neutre,Normale,سيصل الطلب غدا في الصباح
+ar,Négatif,Normale,أنا غاضب جدا من سوء الخدمة
+ar,Négatif,Critique,تم اختراق حسابي وضاعت كل أموالي
+de,Positif,Faible,Danke für die ausgezeichnete und schnelle Hilfe!
+de,Neutre,Normale,Das Paket kommt morgen um zehn Uhr an.
+de,Négatif,Normale,Ich bin sehr enttäuscht von diesem Produkt.
+de,Négatif,Élevée,Mein Konto ist gesperrt und ich brauche Hilfe!
+es,Positif,Faible,Gracias por la excelente atención al cliente.
+es,Neutre,Normale,El paquete llegará el próximo lunes.
+es,Négatif,Normale,Estoy muy decepcionado con el producto.
+es,Négatif,Critique,Han cometido una estafa con mi tarjeta.
+it,Positif,Faible,Grazie per la consegna veloce e perfetta!
+it,Neutre,Normale,La fattura sarà disponibile domani.
+it,Négatif,Normale,Sono molto deluso dalla scarsa qualità.
+it,Négatif,Élevée,Il mio conto è bloccato da ieri!

@@ -1,0 +1,7 @@
+*
+!app
+!frontend
+!data
+!.streamlit
+!requirements.txt
+**/__pycache__

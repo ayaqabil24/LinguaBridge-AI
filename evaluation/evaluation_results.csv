@@ -1,0 +1,25 @@
+﻿langue,sentiment,priorite,message,langue_pred,sentiment_pred,priorite_pred,cible,traduction,apres,divergence
+fr,Positif,Faible,Merci pour la qualité exceptionnelle du produit !,fr,Positif,Faible,en,Thank you for the excellent quality of the product!,Positif,False
+fr,Neutre,Normale,La commande numéro 42 arrivera vendredi.,fr,Neutre,Normale,en,The order number 42 will arrive on Friday.,Neutre,False
+fr,Négatif,Normale,Je déteste cette application qui plante chaque jour.,fr,Négatif,Normale,en,I hate this application that grows every day.,Négatif,False
+fr,Négatif,Critique,Ma carte a subi une fraude ce matin !,eu,Négatif,Critique,en,,,
+en,Positif,Faible,Thank you for the wonderful customer support!,en,Positif,Faible,ar,شكرا لك على دعم العملاء الرائع!,Positif,False
+en,Neutre,Normale,The package will arrive on Tuesday.,en,Neutre,Normale,ar,سيأتي الحزمة يوم الثلاثاء.,Positif,True
+en,Négatif,Normale,I am disappointed by your terrible service.,en,Négatif,Normale,ar,أنا بخيبة أمل من خدمتك الشديدة.,Positif,True
+en,Négatif,Élevée,My account is blocked and I cannot work!,en,Négatif,Élevée,ar,حسابي محظور ولا أستطيع العمل!,Négatif,False
+ar,Positif,Faible,شكرا على الخدمة الممتازة والسريعة,ar,Positif,Faible,de,Vielen Dank für den guten und schnellen Service.,Positif,False
+ar,Neutre,Normale,سيصل الطلب غدا في الصباح,ar,Neutre,Normale,de,Die Anfrage kommt morgen morgens.,Neutre,False
+ar,Négatif,Normale,أنا غاضب جدا من سوء الخدمة,ar,Négatif,Normale,de,Ich bin sehr enttäuscht über den schlechten Service.,Négatif,False
+ar,Négatif,Critique,تم اختراق حسابي وضاعت كل أموالي,ar,Négatif,Critique,de,Mein Konto wurde verletzt und ich habe alle Geld verloren.,Négatif,False
+de,Positif,Faible,Danke für die ausgezeichnete und schnelle Hilfe!,de,Positif,Faible,es,Gracias por la excelente y rápida ayuda!,Positif,False
+de,Neutre,Normale,Das Paket kommt morgen um zehn Uhr an.,de,Neutre,Normale,es,El paquete llegará mañana a las diez.,Neutre,False
+de,Négatif,Normale,Ich bin sehr enttäuscht von diesem Produkt.,de,Négatif,Normale,es,Estoy muy decepcionado por este producto.,Négatif,False
+de,Négatif,Élevée,Mein Konto ist gesperrt und ich brauche Hilfe!,de,Négatif,Élevée,es,Mi cuenta está cerrada y necesito ayuda.,Négatif,False
+es,Positif,Faible,Gracias por la excelente atención al cliente.,es,Positif,Faible,it,Grazie per l'eccellente attenzione al cliente.,Positif,False
+es,Neutre,Normale,El paquete llegará el próximo lunes.,es,Neutre,Normale,it,Il pacchetto arriverà il prossimo lunedì.,Neutre,False
+es,Négatif,Normale,Estoy muy decepcionado con el producto.,es,Négatif,Normale,it,Sono molto deluso dal prodotto.,Négatif,False
+es,Négatif,Critique,Han cometido una estafa con mi tarjeta.,es,Négatif,Critique,it,Hanno commesso una truffa con la mia carta.,Négatif,False
+it,Positif,Faible,Grazie per la consegna veloce e perfetta!,it,Positif,Faible,fr,Merci pour la livraison rapide et parfaite!,Positif,False
+it,Neutre,Normale,La fattura sarà disponibile domani.,it,Neutre,Normale,fr,La facture sera disponible demain.,Neutre,False
+it,Négatif,Normale,Sono molto deluso dalla scarsa qualità.,it,Négatif,Normale,fr,Je suis très déçu par la mauvaise qualité.,Négatif,False
+it,Négatif,Élevée,Il mio conto è bloccato da ieri!,it,Négatif,Élevée,fr,Mon compte a été bloqué depuis hier.,Négatif,False
