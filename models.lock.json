@@ -1,0 +1,51 @@
+{
+  "config.jsonmt": {
+    "repo": "jncraton/m2m100_418M-ct2-int8",
+    "revision": "7c1b2620a4e58dacecbd8bf89cfd6da7eb9eb7b0",
+    "file": "config.json",
+    "sha256": "4244772990e30069563e3ddfb4ad6dc95bdfd2ac3de667ea8858c9b0a8433fa8",
+    "bytes": 189
+  },
+  "shared_vocabulary.jsonmt": {
+    "repo": "jncraton/m2m100_418M-ct2-int8",
+    "revision": "7c1b2620a4e58dacecbd8bf89cfd6da7eb9eb7b0",
+    "file": "shared_vocabulary.json",
+    "sha256": "7eb5d0ff184c6095c7c10f9911c0aea492250abd12854f9c3d787c64b1c6397e",
+    "bytes": 2796509
+  },
+  "sentencepiece.bpe.modelmt": {
+    "repo": "jncraton/m2m100_418M-ct2-int8",
+    "revision": "7c1b2620a4e58dacecbd8bf89cfd6da7eb9eb7b0",
+    "file": "sentencepiece.bpe.model",
+    "sha256": "d8f7c76ed2a5e0822be39f0a4f95a55eb19c78f4593ce609e2edbc2aea4d380a",
+    "bytes": 2423393
+  },
+  "model.binmt": {
+    "repo": "jncraton/m2m100_418M-ct2-int8",
+    "revision": "7c1b2620a4e58dacecbd8bf89cfd6da7eb9eb7b0",
+    "file": "model.bin",
+    "sha256": "d6703dd9f920ff896e45c3d97b490761bed5944937b90bbe6a7245f5652542d4",
+    "bytes": 490667713
+  },
+  "config.jsonsa": {
+    "repo": "onnx-community/twitter-xlm-roberta-base-sentiment-ONNX",
+    "revision": "3112e85dea04f0019bf01282916588e3c9dd9bc8",
+    "file": "config.json",
+    "sha256": "ae9d0720e0aa467566770c2edfcd70ab3d0659aa9d6755da6f7d4643eb996f1c",
+    "bytes": 915
+  },
+  "tokenizer.jsonsa": {
+    "repo": "onnx-community/twitter-xlm-roberta-base-sentiment-ONNX",
+    "revision": "3112e85dea04f0019bf01282916588e3c9dd9bc8",
+    "file": "tokenizer.json",
+    "sha256": "b74659c780d49afad7a7b9799868f75cbd3014fb6c34956e85a793028d38094a",
+    "bytes": 17098251
+  },
+  "model_quantized.onnxsa": {
+    "repo": "onnx-community/twitter-xlm-roberta-base-sentiment-ONNX",
+    "revision": "3112e85dea04f0019bf01282916588e3c9dd9bc8",
+    "file": "onnx/model_quantized.onnx",
+    "sha256": "6c7c4e804129149d58eb1d11a576129f4270f46134dd074315b8aea05d178e20",
+    "bytes": 279270447
+  }
+}
