@@ -32,6 +32,14 @@ Invoke-RestMethod "$base/analyse-complete" -Method Post -Headers @{Authorization
 
 Exemple PowerShell 7. Importer [la collection Postman](docs/LinguaBridge.postman_collection.json), renseigner password localement et exécuter dans l’ordre sur une base de démonstration. Elle enregistre puis supprime son propre exemple. Ne jamais republier une collection contenant des variables locales renseignées.
 
+## Évaluation publique
+
+Sur 180 tweets annotés, **162 langues reconnues (90 %) et 125 sentiments corrects (69,44 %)**. F1 macro respectifs de 0,944 et 0,694. Échantillon équilibré de la partition test de Tweet Sentiment Multilingual. La priorité reste évaluée uniquement sur des exemples synthétiques.
+
+![Résultats par langue sur 30 tweets chacune](evaluation/public_results.png)
+
+NTREX-128 fournit les références humaines de 90 traductions. Les moyennes sur les 30 directions atteignent **29,18 BLEU et 57,23 chrF**. Les trois segments identiques par paire suffisent à tester la couverture mais ne permettent pas un classement fiable. La langue source est imposée. [Sources et commandes](docs/PUBLIC_EVALUATION.md) · [Mesures](evaluation/public_metrics.json) · [Détail des directions](evaluation/directions.csv).
+
 ## Reproduire les résultats
 
 ```powershell
@@ -40,7 +48,7 @@ Exemple PowerShell 7. Importer [la collection Postman](docs/LinguaBridge.postman
 .\.env312\Scripts\python.exe evaluate.py
 ```
 
-[42 tests réussis en 54,52 s](tests-results.txt), couverture du backend et du module CSV de 94 %. Le scénario Edge séparé se lance avec scenario.py sur une instance de démonstration isolée. Définir LB_DATA avec le même dossier temporaire pour le serveur et le scénario. Ce script ajoute des données et remplace les captures.
+[50 tests réussis en 144,99 s](tests-results.txt), couverture du backend et du module CSV de 95 % sur un environnement vierge du même poste. Le scénario Edge séparé se lance avec scenario.py sur une instance de démonstration isolée. Définir LB_DATA avec le même dossier temporaire pour le serveur et le scénario. Ce script ajoute des données et remplace les captures.
 
 | Analyse sur exemples synthétiques | Exactitude | F1 macro |
 |---|---:|---:|
@@ -56,10 +64,14 @@ Les résultats concernent quatre phrases par langue. Les règles ont un avantage
 
 [Deux modèles quantifiés et Lingua](MODEL_CARD.md) couvrent le français, l’anglais, l’arabe, l’italien, l’espagnol et l’allemand. Relire les phrases mixtes, les négations et les traductions. Des évaluations bilingues indépendantes et un choix manuel de langue source sont prioritaires. Le prototype local n’est pas destiné à des dossiers réels. SQLite conserve les textes autorisés sans chiffrement applicatif. Protéger le dossier local. En production prévoir TLS, quotas et révocation centralisés, politique de rétention, sauvegardes et gestion de secrets.
 
-Docker facultatif après téléchargement des poids, via `docker compose up --build`. Le volume state contient /state/demo.txt dans le conteneur API. Configuration vérifiée seulement. Ne pas lancer simultanément avec Demo.cmd.
+Docker facultatif après téléchargement des poids, via `docker compose up --build`. Le volume state contient /state/demo.txt dans le conteneur API. Image locale testée sous Linux avec les poids montés en lecture seule. [Contrôles Docker](evaluation/docker-smoke.txt). Ne pas lancer simultanément avec Demo.cmd.
+
+## Administration
+
+[Gestion des comptes](docs/ADMINISTRATION.md) et [audit de sécurité](docs/SECURITY.md). La version 0.9.1 permet de suspendre un compte, de modifier son rôle ou son mot de passe et de limiter la conservation et les lots. Les anciens jetons sont révoqués à chaque modification du compte. Le scénario automatisé modifie la configuration et exige une instance de démonstration isolée.
 
 ## Documentation
 
 - [Conformité au cours](docs/COURSE_COMPLIANCE.md), [rapport](reports/LinguaBridge_AI_Rapport.pdf), [présentation](presentations/LinguaBridge_AI_Soutenance.pdf), [audit](FINAL_AUDIT.md).
-- Corpus synthétique créé pour ce projet, sans données publiques intégrées. Le jeu [MASSIVE](https://huggingface.co/datasets/AmazonScience/massive) concerne les intentions et ne fournit pas les références de priorité recherchées. Aucun droit de redistribution des poids n’est présumé.
+- Le dépôt inclut le corpus synthétique et les résultats des jeux publics, sans texte brut externe. Le jeu [MASSIVE](https://huggingface.co/datasets/AmazonScience/massive) concerne les intentions et ne fournit pas les références de priorité recherchées. Aucun droit de redistribution des poids n’est présumé.
 - Dépôt envisagé, non publié par ce projet : `ayaqabil24/LinguaBridge-AI`. Description proposée « Analyse locale de réclamations en six langues avec traduction neuronale, comparaison du sentiment et priorité expliquée ». Topics proposés `multilingual-nlp`, `fastapi`, `streamlit`, `machine-translation`, `onnxruntime`, `sentiment-analysis`.

@@ -1,0 +1,673 @@
+{
+  "indices_zero_based": [
+    740,
+    960,
+    984
+  ],
+  "pairs": {
+    "en-fr": [
+      45.395,
+      65.258
+    ],
+    "en-de": [
+      29.729,
+      57.082
+    ],
+    "en-es": [
+      29.471,
+      57.363
+    ],
+    "en-it": [
+      46.112,
+      71.804
+    ],
+    "en-ar": [
+      19.791,
+      52.006
+    ],
+    "fr-en": [
+      38.303,
+      66.12
+    ],
+    "fr-de": [
+      21.221,
+      54.981
+    ],
+    "fr-es": [
+      29.438,
+      61.077
+    ],
+    "fr-it": [
+      36.468,
+      60.826
+    ],
+    "fr-ar": [
+      22.222,
+      51.582
+    ],
+    "de-en": [
+      43.786,
+      67.654
+    ],
+    "de-fr": [
+      18.47,
+      53.041
+    ],
+    "de-es": [
+      29.822,
+      58.401
+    ],
+    "de-it": [
+      27.448,
+      47.534
+    ],
+    "de-ar": [
+      10.764,
+      38.842
+    ],
+    "es-en": [
+      23.946,
+      57.342
+    ],
+    "es-fr": [
+      19.065,
+      52.404
+    ],
+    "es-de": [
+      26.631,
+      56.211
+    ],
+    "es-it": [
+      24.291,
+      54.564
+    ],
+    "es-ar": [
+      8.693,
+      44.672
+    ],
+    "it-en": [
+      54.173,
+      75.655
+    ],
+    "it-fr": [
+      46.439,
+      63.797
+    ],
+    "it-de": [
+      29.257,
+      54.166
+    ],
+    "it-es": [
+      29.292,
+      57.074
+    ],
+    "it-ar": [
+      25.816,
+      58.132
+    ],
+    "ar-en": [
+      39.094,
+      64.798
+    ],
+    "ar-fr": [
+      31.759,
+      54.713
+    ],
+    "ar-de": [
+      16.621,
+      48.73
+    ],
+    "ar-es": [
+      22.811,
+      53.453
+    ],
+    "ar-it": [
+      28.965,
+      57.601
+    ]
+  },
+  "signatures": [
+    "nrefs:1|case:mixed|eff:yes|tok:intl|smooth:exp|version:2.5.1",
+    "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.5.1"
+  ],
+  "language": {
+    "metrics": {
+      "en": {
+        "precision": 0.9629629629629629,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.9122807017543859,
+        "support": 30.0
+      },
+      "fr": {
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.9285714285714286,
+        "support": 30.0
+      },
+      "de": {
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.9285714285714286,
+        "support": 30.0
+      },
+      "es": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 30.0
+      },
+      "it": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 30.0
+      },
+      "ar": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 30.0
+      },
+      "micro avg": {
+        "precision": 0.9938650306748467,
+        "recall": 0.9,
+        "f1-score": 0.9446064139941691,
+        "support": 180.0
+      },
+      "macro avg": {
+        "precision": 0.9938271604938271,
+        "recall": 0.9,
+        "f1-score": 0.9443292138391958,
+        "support": 180.0
+      },
+      "weighted avg": {
+        "precision": 0.9938271604938271,
+        "recall": 0.9,
+        "f1-score": 0.9443292138391957,
+        "support": 180.0
+      }
+    },
+    "accuracy": 0.9,
+    "labels": [
+      "en",
+      "fr",
+      "de",
+      "es",
+      "it",
+      "ar"
+    ],
+    "matrix": [
+      [
+        26,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        26,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        1,
+        0,
+        26,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        28,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        28,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        28,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "sentiment": {
+    "metrics": {
+      "N\u00e9gatif": {
+        "precision": 0.7213114754098361,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7272727272727273,
+        "support": 60.0
+      },
+      "Neutre": {
+        "precision": 0.6551724137931034,
+        "recall": 0.6333333333333333,
+        "f1-score": 0.6440677966101694,
+        "support": 60.0
+      },
+      "Positif": {
+        "precision": 0.7049180327868853,
+        "recall": 0.7166666666666667,
+        "f1-score": 0.7107438016528925,
+        "support": 60.0
+      },
+      "accuracy": 0.6944444444444444,
+      "macro avg": {
+        "precision": 0.693800640663275,
+        "recall": 0.6944444444444445,
+        "f1-score": 0.6940281085119296,
+        "support": 180.0
+      },
+      "weighted avg": {
+        "precision": 0.6938006406632748,
+        "recall": 0.6944444444444444,
+        "f1-score": 0.6940281085119299,
+        "support": 180.0
+      }
+    },
+    "accuracy": 0.6944444444444444,
+    "labels": [
+      "N\u00e9gatif",
+      "Neutre",
+      "Positif"
+    ],
+    "matrix": [
+      [
+        44,
+        10,
+        6
+      ],
+      [
+        10,
+        38,
+        12
+      ],
+      [
+        7,
+        10,
+        43
+      ]
+    ]
+  },
+  "per_language": {
+    "en": {
+      "metrics": {
+        "N\u00e9gatif": {
+          "precision": 0.6428571428571429,
+          "recall": 0.9,
+          "f1-score": 0.75,
+          "support": 10.0
+        },
+        "Neutre": {
+          "precision": 0.625,
+          "recall": 0.5,
+          "f1-score": 0.5555555555555556,
+          "support": 10.0
+        },
+        "Positif": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 10.0
+        },
+        "accuracy": 0.6666666666666666,
+        "macro avg": {
+          "precision": 0.6726190476190476,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6574074074074074,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 0.6726190476190477,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6574074074074073,
+          "support": 30.0
+        }
+      },
+      "accuracy": 0.6666666666666666,
+      "labels": [
+        "N\u00e9gatif",
+        "Neutre",
+        "Positif"
+      ],
+      "matrix": [
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          3,
+          5,
+          2
+        ],
+        [
+          2,
+          2,
+          6
+        ]
+      ]
+    },
+    "fr": {
+      "metrics": {
+        "N\u00e9gatif": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8,
+          "f1-score": 0.7272727272727273,
+          "support": 10.0
+        },
+        "Neutre": {
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1-score": 0.7,
+          "support": 10.0
+        },
+        "Positif": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 10.0
+        },
+        "accuracy": 0.7,
+        "macro avg": {
+          "precision": 0.7055555555555556,
+          "recall": 0.7000000000000001,
+          "f1-score": 0.6979797979797979,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 0.7055555555555555,
+          "recall": 0.7,
+          "f1-score": 0.6979797979797979,
+          "support": 30.0
+        }
+      },
+      "accuracy": 0.7,
+      "labels": [
+        "N\u00e9gatif",
+        "Neutre",
+        "Positif"
+      ],
+      "matrix": [
+        [
+          8,
+          1,
+          1
+        ],
+        [
+          2,
+          7,
+          1
+        ],
+        [
+          2,
+          2,
+          6
+        ]
+      ]
+    },
+    "de": {
+      "metrics": {
+        "N\u00e9gatif": {
+          "precision": 0.7692307692307693,
+          "recall": 1.0,
+          "f1-score": 0.8695652173913043,
+          "support": 10.0
+        },
+        "Neutre": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 10.0
+        },
+        "Positif": {
+          "precision": 0.7777777777777778,
+          "recall": 0.7,
+          "f1-score": 0.7368421052631579,
+          "support": 10.0
+        },
+        "accuracy": 0.7666666666666667,
+        "macro avg": {
+          "precision": 0.7656695156695156,
+          "recall": 0.7666666666666666,
+          "f1-score": 0.7576913297737096,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 0.7656695156695157,
+          "recall": 0.7666666666666667,
+          "f1-score": 0.7576913297737096,
+          "support": 30.0
+        }
+      },
+      "accuracy": 0.7666666666666667,
+      "labels": [
+        "N\u00e9gatif",
+        "Neutre",
+        "Positif"
+      ],
+      "matrix": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          1,
+          2,
+          7
+        ]
+      ]
+    },
+    "es": {
+      "metrics": {
+        "N\u00e9gatif": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 10.0
+        },
+        "Neutre": {
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1-score": 0.4444444444444444,
+          "support": 10.0
+        },
+        "Positif": {
+          "precision": 0.5833333333333334,
+          "recall": 0.7,
+          "f1-score": 0.6363636363636364,
+          "support": 10.0
+        },
+        "accuracy": 0.6333333333333333,
+        "macro avg": {
+          "precision": 0.6277777777777778,
+          "recall": 0.6333333333333334,
+          "f1-score": 0.6269360269360269,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 0.6277777777777779,
+          "recall": 0.6333333333333333,
+          "f1-score": 0.626936026936027,
+          "support": 30.0
+        }
+      },
+      "accuracy": 0.6333333333333333,
+      "labels": [
+        "N\u00e9gatif",
+        "Neutre",
+        "Positif"
+      ],
+      "matrix": [
+        [
+          8,
+          1,
+          1
+        ],
+        [
+          2,
+          4,
+          4
+        ],
+        [
+          0,
+          3,
+          7
+        ]
+      ]
+    },
+    "it": {
+      "metrics": {
+        "N\u00e9gatif": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1-score": 0.8235294117647058,
+          "support": 10.0
+        },
+        "Neutre": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 10.0
+        },
+        "Positif": {
+          "precision": 0.7692307692307693,
+          "recall": 1.0,
+          "f1-score": 0.8695652173913043,
+          "support": 10.0
+        },
+        "accuracy": 0.8333333333333334,
+        "macro avg": {
+          "precision": 0.8564102564102565,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8310315430520033,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 0.8564102564102565,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8310315430520033,
+          "support": 30.0
+        }
+      },
+      "accuracy": 0.8333333333333334,
+      "labels": [
+        "N\u00e9gatif",
+        "Neutre",
+        "Positif"
+      ],
+      "matrix": [
+        [
+          7,
+          2,
+          1
+        ],
+        [
+          0,
+          8,
+          2
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "ar": {
+      "metrics": {
+        "N\u00e9gatif": {
+          "precision": 0.4,
+          "recall": 0.2,
+          "f1-score": 0.26666666666666666,
+          "support": 10.0
+        },
+        "Neutre": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1-score": 0.6666666666666666,
+          "support": 10.0
+        },
+        "Positif": {
+          "precision": 0.6363636363636364,
+          "recall": 0.7,
+          "f1-score": 0.6666666666666666,
+          "support": 10.0
+        },
+        "accuracy": 0.5666666666666667,
+        "macro avg": {
+          "precision": 0.5359307359307359,
+          "recall": 0.5666666666666667,
+          "f1-score": 0.5333333333333333,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 0.5359307359307358,
+          "recall": 0.5666666666666667,
+          "f1-score": 0.5333333333333333,
+          "support": 30.0
+        }
+      },
+      "accuracy": 0.5666666666666667,
+      "labels": [
+        "N\u00e9gatif",
+        "Neutre",
+        "Positif"
+      ],
+      "matrix": [
+        [
+          2,
+          5,
+          3
+        ],
+        [
+          1,
+          8,
+          1
+        ],
+        [
+          2,
+          1,
+          7
+        ]
+      ]
+    }
+  }
+}

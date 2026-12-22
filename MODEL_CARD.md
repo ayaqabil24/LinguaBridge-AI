@@ -16,6 +16,17 @@ Aya Qabil · Prototype universitaire. Voir [le manifeste](models.lock.json) pour
 
 ## Périmètre vérifié
 
-Français, anglais, arabe, allemand, espagnol et italien en entrée et cible. Le corpus teste un cycle de six directions et le scénario ajoute arabe vers français. Les 30 directions distinctes n’ont pas toutes été évaluées. Le sentiment seul peut recevoir d’autres langues sans garantie. Les chargements sont différés, partagés par processus et sérialisés. /ready vérifie la présence des fichiers. Setup et Soutenance vérifient les empreintes.
+Français, anglais, arabe, allemand, espagnol et italien en entrée et cible. Le corpus teste un cycle de six directions et le scénario ajoute arabe vers français. L’évaluation NTREX complète cette première expérience avec les 30 directions distinctes, à langue source imposée. Le sentiment seul peut recevoir d’autres langues sans garantie. Les chargements sont différés, partagés par processus et sérialisés. /ready vérifie la présence des fichiers. Setup et Soutenance vérifient les empreintes.
 
 La priorité dépend du premier groupe lexical correspondant, dans l’ordre fraude ou intrusion, urgence ou blocage, remerciement, puis niveau normal par défaut. Le mot est affiché. Une négation comme « aucune fraude » peut provoquer un faux positif, une périphrase sans mot reconnu un faux négatif. Le sentiment négatif reste visible séparément.
+
+## Revue des licences pour la version 0.9.1
+
+| Composant | Constat | Distribution retenue |
+|---|---|---|
+| Lingua 2.2.0 | [Apache-2.0](https://pypi.org/project/lingua-language-detector/2.2.0/) | Installation par dépendance, aucun binaire suivi |
+| [M2M100 original](https://huggingface.co/facebook/m2m100_418M) et [conversion CT2](https://huggingface.co/jncraton/m2m100_418M-ct2-int8) | MIT déclaré pour les deux | Téléchargement séparé, conserver les mentions MIT en cas de redistribution |
+| [Cardiff NLP](https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment/tree/f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8) | Aucun champ licence explicite dans les métadonnées consultées à cette révision | Aucun droit de redistribution présumé |
+| [Conversion ONNX](https://huggingface.co/onnx-community/twitter-xlm-roberta-base-sentiment-ONNX/tree/3112e85dea04f0019bf01282916588e3c9dd9bc8) | Pas de fiche de modèle ni de licence dédiée dans les fichiers de cette révision | Poids et tokenizer exclus de Git et des images Docker |
+
+Les droits du moteur ONNX Runtime ne déterminent pas ceux des paramètres appris. Une conversion de format ne constitue pas une nouvelle autorisation. Vérifier les conditions avec les ayants droit avant partage des poids ou déploiement externe. Le dépôt ne conserve que les chemins, les empreintes et les révisions. Sous Docker, le répertoire artifacts est monté en lecture seule. Les sources externes de validation et leurs contraintes figurent dans [le protocole](docs/PUBLIC_EVALUATION.md).

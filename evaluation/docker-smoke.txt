@@ -1,0 +1,4 @@
+ready 200 streamlit ok
+UI to API 200
+API 0.9.1 user 10001 IT-FR Merci mille pour votre excellent service Positif
+SQLite insert/delete OK

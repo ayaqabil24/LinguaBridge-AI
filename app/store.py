@@ -15,7 +15,7 @@ def db():
 
 
 def init():
-    root.mkdir(parents=True, exist_ok=True)
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with db() as c:
         c.execute(
             "create table if not exists users(name text primary key,role text,pw text)"
@@ -23,23 +23,50 @@ def init():
         c.execute(
             "create table if not exists history(id integer primary key autoincrement,owner text,dt text default current_timestamp,payload text)"
         )
+        columns = {r[1] for r in c.execute("pragma table_info(users)")}
+        for field, default in [("active", 1), ("revision", 0)]:
+            if field not in columns:
+                c.execute(
+                    f"alter table users add column {field} integer not null default {default}"
+                )
+        c.execute(
+            "create table if not exists settings(id integer primary key, retention integer not null, batch_max integer not null)"
+        )
+        c.execute("insert or ignore into settings values(1,1,50)")
         if not c.execute("select 1 from users").fetchone():
             with (root / "demo.txt").open("x") as f:
                 for role in ("agent", "responsable", "admin"):
                     pwd = secrets.token_urlsafe(14)
                     c.execute(
-                        "insert into users values(?,?,?)",
+                        "insert into users(name,role,pw) values(?,?,?)",
                         (role, role, hasher.hash(pwd)),
                     )
                     print(role, pwd, file=f)
     key = root / "key"
     if not key.exists():
         key.write_text(secrets.token_hex(32))
-    return os.getenv("LB_SECRET") or key.read_text()
+    for f in (key, root / "demo.txt", root / "local.db"):
+        if f.exists() and os.name != "nt":
+            f.chmod(0o600)
+    secret = os.getenv("LB_SECRET") or key.read_text()
+    if len(secret.encode()) < 32:
+        raise RuntimeError("LB_SECRET trop court")
+    return secret
+
+
+def settings():
+    with db() as c:
+        retention, limit = c.execute(
+            "select retention,batch_max from settings where id=1"
+        ).fetchone()
+        return dict(retention=bool(retention), batch_max=limit)
 
 
 def save(name, r):
     with db() as c:
+        c.execute("BEGIN IMMEDIATE")
+        if not c.execute("select retention from settings where id=1").fetchone()[0]:
+            return None
         return c.execute(
             "insert into history(owner,payload) values(?,?)", (name, json.dumps(r))
         ).lastrowid

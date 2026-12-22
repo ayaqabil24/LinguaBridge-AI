@@ -46,7 +46,7 @@ if __name__ == "__main__":
     try:
         for cmd, url in [
             (
-                "uvicorn app.main:app --port 8160 --no-access-log",
+                "uvicorn app.main:app --port 8160 --no-proxy-headers --no-access-log",
                 "http://127.0.0.1:8160/ready",
             ),
             (

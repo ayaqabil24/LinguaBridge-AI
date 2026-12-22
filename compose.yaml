@@ -1,15 +1,16 @@
 services:
   api:
     build: .
-    ports: ["127.0.0.1:8160:8160"]
+    image: linguabridge-local:rc
+    ports: ["127.0.0.1:${LB_API_PORT:-8160}:8160"]
     volumes: ["./artifacts:/srv/artifacts:ro","state:/state"]
   ui:
     build: .
+    image: linguabridge-local:rc
     environment:
       LB_API: http://api:8160
     depends_on: [api]
     command: streamlit run frontend/Home.py --server.address 0.0.0.0 --server.port 8560
-    ports: ["127.0.0.1:8560:8560"]
+    ports: ["127.0.0.1:${LB_UI_PORT:-8560}:8560"]
 volumes:
   state:
-

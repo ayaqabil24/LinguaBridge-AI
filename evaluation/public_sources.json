@@ -1,0 +1,50 @@
+{
+  "en.jsonl": {
+    "source": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/14b13edfbc4046892f6011d114c29c0f83170589/data/english/test.jsonl",
+    "sha256": "cc0aecebfa381614cc14dfe13684f94558e4a28446a52c3acc2eb674694f7785"
+  },
+  "fr.jsonl": {
+    "source": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/14b13edfbc4046892f6011d114c29c0f83170589/data/french/test.jsonl",
+    "sha256": "f9a053c514b0599c567ceb84493b6f9387e9c65ac2870dd5e324c346d963a918"
+  },
+  "de.jsonl": {
+    "source": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/14b13edfbc4046892f6011d114c29c0f83170589/data/german/test.jsonl",
+    "sha256": "9b1514c244f85cfd2fe79ffb204908fffe30ac3132e43262be49c07e80dbc298"
+  },
+  "es.jsonl": {
+    "source": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/14b13edfbc4046892f6011d114c29c0f83170589/data/spanish/test.jsonl",
+    "sha256": "6cd7b62449ee93aa27c4bc9c8c4bbede4a6ce59e371e1b8abe7792cb1c8f5293"
+  },
+  "it.jsonl": {
+    "source": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/14b13edfbc4046892f6011d114c29c0f83170589/data/italian/test.jsonl",
+    "sha256": "a09cd1840ec79493a0b35db87770c89262e85a91c51501cb536dfa14d59af2cb"
+  },
+  "ar.jsonl": {
+    "source": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/14b13edfbc4046892f6011d114c29c0f83170589/data/arabic/test.jsonl",
+    "sha256": "01f8313cd0dc0cfc1861ecb4dd980291fd716111099809c03dc90dc39d0069a0"
+  },
+  "en.txt": {
+    "source": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-src.eng.txt",
+    "sha256": "389e8f5796c66db4f646dfad33e1ec622d74767af5ef112b42a1f2cd814df3cc"
+  },
+  "fr.txt": {
+    "source": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.fra.txt",
+    "sha256": "1dd80d337f6a75c6ed579a95f09ca9b85d87d6e488d0a428c5f89cca99553136"
+  },
+  "de.txt": {
+    "source": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.deu.txt",
+    "sha256": "259d7406a07b63e6b5b9c4a22fb76b85e2578a3fa0a4e541a50f4f7348e5c1b2"
+  },
+  "es.txt": {
+    "source": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.spa.txt",
+    "sha256": "1f3f0d2df95dbe000e46af9b281e5df84c5191c65f7d366cc41476fb336e5d0f"
+  },
+  "it.txt": {
+    "source": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.ita.txt",
+    "sha256": "e568982e6249a11a7ada13d5b00fe65ca722479e0399a7a761a905f340dd04d2"
+  },
+  "ar.txt": {
+    "source": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.arb.txt",
+    "sha256": "d271c8645933421f760eba8ed8cc1ceaaa052f917d9c2839b8abb27e0ded71e6"
+  }
+}

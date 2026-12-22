@@ -14,7 +14,7 @@ load_dotenv()
 from . import store, nlp
 
 key = store.init()
-app = FastAPI(title="LinguaBridge AI", version="0.9.0", contact={"name": "Aya Qabil"})
+app = FastAPI(title="LinguaBridge AI", version="0.9.1", contact={"name": "Aya Qabil"})
 v = "/api/v1/"
 counts = Counter()
 limits = defaultdict(deque)
@@ -34,12 +34,26 @@ async def monitor(req: Request, call_next):
         q.popleft()
     if len(q) >= (12 if login else 240):
         res = error(429, "Réessayez dans une minute")
+    elif (
+        not req.headers.get("content-length", "0").isdigit()
+        or len(req.headers.get("content-length", "0")) > 12
+    ):
+        res = error(400, "Longueur invalide")
     elif int(req.headers.get("content-length", "0")) > 150000:
         res = error(413, "Requête trop grande")
     else:
         q.append(start)
         try:
-            res = await call_next(req)
+            # Count streamed bodies too, including chunked requests.
+            body = bytearray()
+            async for chunk in req.stream():
+                if len(body) + len(chunk) > 150000:
+                    res = error(413, "Requête trop grande")
+                    break
+                body.extend(chunk)
+            else:
+                req._body = bytes(body)
+                res = await call_next(req)
         except Exception:
             res = error(500, "Incident interne")
     ms = round((time.monotonic() - start) * 1000, 2)
@@ -83,13 +97,15 @@ class Batch(BaseModel):
 def login(data: Credentials):
     with store.db() as c:
         row = c.execute(
-            "select pw from users where name=?", (data.username,)
+            "select pw,revision from users where active=1 and name=?", (data.username,)
         ).fetchone()
     try:
         if row and store.hasher.verify(row[0], data.password):
             return dict(
                 access_token=jwt.encode(
-                    dict(sub=data.username, exp=int(time.time()) + 3600),
+                    dict(
+                        sub=data.username, revision=row[1], exp=int(time.time()) + 3600
+                    ),
                     key,
                     algorithm="HS256",
                 ),
@@ -102,16 +118,20 @@ def login(data: Credentials):
 
 def identity(auth=Depends(HTTPBearer())):
     try:
-        name = jwt.decode(
+        claims = jwt.decode(
             auth.credentials,
             key,
             algorithms=["HS256"],
             options={"require": ["exp", "sub"]},
-        )["sub"]
+        )
+        name = claims["sub"]
     except jwt.InvalidTokenError:
         raise HTTPException(401, "Session invalide ou expirée")
     with store.db() as c:
-        row = c.execute("select role from users where name=?", (name,)).fetchone()
+        row = c.execute(
+            "select role from users where active=1 and name=? and revision=?",
+            (name, claims.get("revision", -1)),
+        ).fetchone()
     if not row:
         raise HTTPException(401)
     return name, row[0]
@@ -132,12 +152,64 @@ def create(data: Account, user: User):
     try:
         with store.db() as c:
             c.execute(
-                "insert into users values(?,?,?)",
+                "insert into users(name,role,pw) values(?,?,?)",
                 (data.username, data.role, store.hasher.hash(data.password)),
             )
     except sqlite3.IntegrityError:
         raise HTTPException(409, "Compte existant")
     return {"name": data.username}
+
+
+class Update(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    role: Literal["agent", "responsable", "admin"]
+    active: bool
+    password: str | None = Field(default=None, min_length=10, max_length=128)
+
+
+class Settings(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    retention: bool
+    batch_max: int = Field(ge=1, le=50)
+
+
+def admin(user: User):
+    if user[1] != "admin":
+        raise HTTPException(403, "Accès administrateur requis")
+    return user[0]
+
+
+@app.get(v + "users")
+def users(actor=Depends(admin)):
+    with store.db() as c:
+        return [
+            dict(username=n, role=r, active=bool(a))
+            for n, r, a in c.execute("select name,role,active from users order by name")
+        ]
+
+
+@app.patch(v + "users/{name}")
+def update(name: str, data: Update, actor=Depends(admin)):
+    if name == actor and (not data.active or data.role != "admin"):
+        raise HTTPException(409, "Impossible de retirer son propre accès")
+    hashed = store.hasher.hash(data.password) if data.password else None
+    with store.db() as c:
+        if not c.execute(
+            "update users set role=?,active=?,pw=coalesce(?,pw),revision=revision+1 where name=?",
+            (data.role, data.active, hashed, name),
+        ).rowcount:
+            raise HTTPException(404)
+    return dict(username=name, role=data.role, active=data.active)
+
+
+@app.put(v + "parametres")
+def configure(data: Settings, actor=Depends(admin)):
+    with store.db() as c:
+        c.execute(
+            "update settings set retention=?,batch_max=? where id=1",
+            (data.retention, data.batch_max),
+        )
+    return store.settings()
 
 
 @app.get("/health")
@@ -153,6 +225,7 @@ def ready():
 @app.get(v + "modeles")
 def models(user: User):
     return dict(
+        parametres=store.settings(),
         langues=nlp.LANG,
         version=app.version,
         CPU=platform.machine(),
@@ -179,6 +252,8 @@ def process(m, user, mode="analyse-complete"):
         raise HTTPException(503, "Modèle indisponible")
     if m.save and mode == "analyse-complete":
         r["id"] = store.save(user[0], r)
+        if r["id"] is None:
+            r["avertissement"] = "Conservation désactivée par administration"
     return r
 
 
@@ -201,6 +276,8 @@ for mode in [
 
 @app.post(v + "analyse-lot")
 def batch(data: Batch, user: User):
+    if len(data.items) > store.settings()["batch_max"]:
+        raise HTTPException(422, "Limite de lot dépassée")
     rows = []
     for item in data.items:
         try:

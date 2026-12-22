@@ -74,6 +74,9 @@ if "token" not in S:
     st.stop()
 user = api("auth/me")
 models = api("modeles")
+prefs = models["parametres"]
+if not prefs["retention"]:
+    st.info("Conservation désactivée pour tous les comptes.")
 langs = models["langues"]
 page = st.sidebar.radio("Espace de travail", pages, key="page")
 st.sidebar.divider()
@@ -169,7 +172,7 @@ if page == pages[0]:
         [1, 3, 6],
         [
             "Traduire un message et expliquer sa priorité.",
-            "Traiter jusqu’à 50 demandes par fichier.",
+            f"Traiter jusqu’à {prefs['batch_max']} demandes par fichier.",
             "Suivre les volumes et le temps de traitement.",
         ],
     ):
@@ -192,7 +195,10 @@ if page in pages[1:3] + [pages[4]]:
         )
         dst = target(page == pages[1])
         save = (
-            st.checkbox("Enregistrer le texte et les résultats")
+            st.checkbox(
+                "Enregistrer le texte et les résultats", disabled=not prefs["retention"]
+            )
+            and prefs["retention"]
             if page != pages[2]
             else False
         )
@@ -211,7 +217,7 @@ elif page == pages[3]:
     st.download_button(
         "Exemple multilingue", Path("data/demo.csv").read_bytes(), "demo.csv"
     )
-    f = st.file_uploader("CSV UTF-8 · 50 lignes maximum", type="csv")
+    f = st.file_uploader(f"CSV UTF-8 · {prefs['batch_max']} lignes maximum", type="csv")
     if f:
         try:
             df = read(f.getvalue())
@@ -221,7 +227,13 @@ elif page == pages[3]:
         st.dataframe(df.head())
         col = st.selectbox("Colonne", df.columns)
         dst = target(True)
-        save = st.checkbox("Enregistrer les analyses")
+        if len(df) > prefs["batch_max"]:
+            st.error(f"Limite administrateur : {prefs['batch_max']} lignes")
+            st.stop()
+        save = (
+            st.checkbox("Enregistrer les analyses", disabled=not prefs["retention"])
+            and prefs["retention"]
+        )
         if st.button("Traiter le fichier"):
             bar = st.progress(0)
             rows = []
@@ -327,5 +339,44 @@ elif page == pages[7]:
                 if st.form_submit_button("Créer le compte"):
                     api("users", dict(username=name, password=pw, role=role))
                     st.success("Compte créé")
+            st.subheader("Gestion des accès")
+            accounts = {u["username"]: u for u in api("users")}
+            who = st.selectbox("Compte", list(accounts))
+            row = accounts[who]
+            roles = ["agent", "responsable", "admin"]
+            with st.form("change" + who, clear_on_submit=True):
+                newrole = st.selectbox(
+                    "Nouveau rôle",
+                    roles,
+                    index=roles.index(row["role"]),
+                    disabled=who == user["name"],
+                )
+                active = st.checkbox(
+                    "Compte actif", value=row["active"], disabled=who == user["name"]
+                )
+                password = st.text_input(
+                    "Nouveau mot de passe facultatif", type="password"
+                )
+                st.caption("Toute modification invalide les sessions de ce compte.")
+                if st.form_submit_button("Appliquer les droits"):
+                    api(
+                        "users/" + who,
+                        dict(role=newrole, active=active, password=password or None),
+                        method="PATCH",
+                    )
+                    st.rerun()
+            st.subheader("Paramètres de traitement")
+            with st.form("settings"):
+                retention = st.checkbox(
+                    "Autoriser la conservation sur demande", prefs["retention"]
+                )
+                cap = st.number_input("Lignes par lot", 1, 50, prefs["batch_max"])
+                if st.form_submit_button("Enregistrer les paramètres"):
+                    api(
+                        "parametres",
+                        dict(retention=retention, batch_max=cap),
+                        method="PUT",
+                    )
+                    st.rerun()
         else:
             st.info("Création réservée aux administrateurs.")

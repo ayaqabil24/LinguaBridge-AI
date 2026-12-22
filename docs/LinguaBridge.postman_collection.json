@@ -467,6 +467,30 @@
           }
         }
       ]
+    },
+    {
+      "name": "Admin · consulter les comptes",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/users",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Agent refusé ou administration autorisée\",()=>pm.expect(pm.response.code).to.be.oneOf([200,403]));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

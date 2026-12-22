@@ -34,13 +34,13 @@ La séparation permet de tester l’API sans interface. SQLite reste derrière u
 
 La validation précède les inférences. Sans langue cible, le service omet la traduction et calcule le sentiment sur la source.
 
-### 8. Lingua reconnaît la langue de 23 messages sur 24
+### 8. Lingua reconnaît la langue de 162 tweets sur 180
 
-La phrase « Ma carte a subi une fraude ce matin ! » est en français. Lingua propose le basque et la chaîne s’arrête. Le score relatif ne constitue pas une garantie.
+Les six langues ont chacune 30 exemples. Lingua attribue 17 textes à une autre langue ou s’abstient. Un tweet allemand reçoit une étiquette anglaise.
 
 ### 9. M2M100 traduit directement de l’arabe au français
 
-Les 418 millions de paramètres sont quantifiés pour le CPU. Le décodage explore trois possibilités à chaque étape. Aucun score de fidélité n’est affiché.
+Le modèle quantifié traduit directement. Sur 90 traductions NTREX, les moyennes par direction atteignent 29,18 BLEU et 57,23 chrF. Chaque direction ne comporte que trois phrases.
 
 ### 10. Le sentiment avant et après traduction
 
@@ -56,27 +56,27 @@ Je me connecte avec auth/login puis je saisis le jeton dans Authorize. Une requ�
 
 ### 13. Les droits dépendent du rôle
 
-Argon2 protège les mots de passe en base. Un jeton expire après une heure. L’API limite le débit et les journaux excluent les messages.
+Je montre le réglage de conservation sur une base de démonstration. Même avec une demande d’enregistrement, le serveur bloque l’écriture si la conservation est désactivée.
 
 ### 14. Le tableau de bord reflète l’historique
 
 Les données de cet écran sont synthétiques. L’absence d’enregistrement peut biaiser les tendances. Les erreurs HTTP couvrent le processus entier.
 
-### 15. Résultats sur 24 exemples synthétiques
+### 15. Le sentiment sur 180 tweets annotés
 
-Chaque langue compte quatre exemples. Le F1 macro de détection vaut 0,837 en incluant la classe basque prédite. Les règles lexicales sont favorisées par le corpus.
+Le F1 macro atteint 0,694. Sur 60 tweets neutres, 22 sont mal classés. Chaque langue ne compte que 30 tweets. Le test appartient à la même famille de travaux que le modèle.
 
 ### 16. Tests et lancement sous Windows
 
-Setup installe les dépendances et contrôle les empreintes. Demo lance les deux services sur des ports réservés au projet. Tests exécute pytest et écrit son bilan.
+Les 42 tests précédents et les huit nouveaux passent sur le même poste. Une image Docker séparée exécute aussi une traduction et vérifie la persistance.
 
-### 17. Deux traductions changent de classe
+### 17. Traduction dans les 30 directions
 
-Deux phrases anglaises passent au positif en arabe. Une plainte devient positive malgré la déception du client. Il faut des références bilingues pour juger la fidélité.
+Trois segments NTREX par direction, avec langue source imposée. BLEU compare les suites de mots et chrF les caractères. Les scores ne sont pas des pourcentages de fidélité.
 
 ### 18. La décision reste à l’agent
 
-Je conclus par les deux priorités de validation, une annotation indépendante et une mesure des erreurs par langue sur des messages anonymisés.
+Sur les exemples synthétiques, 21 traductions sur 23 conservent la classe, malgré un contresens observé. Les prochaines étapes sont une annotation indépendante et des tests sur des réclamations autorisées.
 
 ## Démonstration en six minutes
 
@@ -86,7 +86,7 @@ Je conclus par les deux priorités de validation, une annotation indépendante e
 4. **2:35 à 3:10** — Analyser « Grazie mille per il servizio eccellente ». Montrer le sentiment positif et le remerciement qui réduit la priorité.
 5. **3:10 à 4:15** — Importer data/demo.csv, colonne message, cible français, cocher la conservation. Montrer le rejet de la dernière ligne et télécharger les résultats.
 6. **4:15 à 5:10** — Rechercher le message italien dans Historique, filtrer puis ouvrir Dashboard. Distinguer erreurs HTTP et erreurs par ligne.
-7. **5:10 à 6:00** — Dans Swagger montrer POST /api/v1/analyse-complete, son schéma et le 422. Ouvrir tests-results.txt puis evaluation/confusion_matrices.png. Conclure sur la confusion français/basque.
+7. **5:10 à 6:00** — Dans Swagger montrer POST /api/v1/analyse-complete, son schéma et le 422. Montrer les 50 tests puis evaluation/public_results.png. Expliquer pourquoi 125/180 sur les tweets nuance le 24/24 synthétique.
 
 ## Questions du jury
 
@@ -105,3 +105,11 @@ Je conclus par les deux priorités de validation, une annotation indépendante e
 ## Plan de secours
 
 Si un service du projet occupe les ports, lancer Stop.cmd et attendre sa fermeture. Ne pas interrompre un autre logiciel. En cas de modèle manquant, utiliser Setup.cmd avec Internet. Sans réseau, afficher screenshots/arabe.png, italien.png, lot.png, historique.png, dashboard.png et swagger.png. Préciser qu’il s’agit de captures antérieures. Si Swagger ne charge pas ses ressources web, ouvrir /openapi.json ou la collection Postman. Utiliser les PDF si la suite Office manque.
+
+## Questions sur les nouveaux résultats
+
+**Pourquoi 69,44 % alors que le jeu initial donnait 24/24 ?** Le jeu initial était court, explicite et construit pour tester les fonctions. Les 180 tweets comprennent dix messages par classe et par langue. Sur les 60 neutres, dix basculent au négatif et douze au positif. Ces erreurs rendent le résultat externe plus instructif. Ce corpus reste différent des demandes clients.
+
+**Que signifie 29,18 BLEU ?** C’est la moyenne de 30 scores calculés chacun sur trois segments NTREX. BLEU compare des séquences de mots et chrF des caractères. Une traduction correcte peut employer une formulation différente de la référence. Le test ne mesure pas les erreurs de détection car il fournit la langue source.
+
+**Que montrer pour l’administration ?** En fin de démonstration, ouvrir une session admin sur la base de démonstration. Montrer Accès, désactiver la conservation et enregistrer. Revenir dans Accès après actualisation, rétablir la valeur initiale et enregistrer. La désactivation empêche les nouvelles écritures sans effacer les dossiers existants. Le contrôle automatisé a été réalisé sur un profil temporaire.
