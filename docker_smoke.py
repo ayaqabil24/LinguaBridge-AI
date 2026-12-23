@@ -49,7 +49,7 @@ if __name__ == "__main__":
     version = requests.get(api + "modeles", headers=headers, timeout=10).json()[
         "version"
     ]
-    assert version == "0.9.1"
+    assert version == "1.0.0"
     r = requests.post(
         api + "analyse-complete",
         headers=headers,
@@ -73,6 +73,17 @@ if __name__ == "__main__":
         data["traduction"],
         data["sentiment"]["classe"],
     )
+    if os.getenv("LB_TEST_RESTART") == "1":
+        assert project.startswith("lbverify")
+        subprocess.run(
+            ["docker", "compose", "-p", project, "restart", "api"], check=True
+        )
+        check(base + "/ready")
+        saved = requests.get(
+            api + "historique/" + str(data["id"]), headers=headers, timeout=10
+        )
+        assert saved.json()["original"] == data["original"]
+        print("SQLite persistence after API restart OK")
     assert requests.delete(
         api + "historique/" + str(data["id"]), headers=headers, timeout=10
     ).ok

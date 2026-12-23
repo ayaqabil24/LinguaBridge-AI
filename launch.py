@@ -30,16 +30,37 @@ def wait(url, process):
     raise TimeoutError(url)
 
 
+def open_demo(talk):
+    if os.getenv("LB_HEADLESS"):
+        return
+    if talk:
+        webbrowser.open("http://127.0.0.1:8160/docs")
+        os.startfile(root / "GUIDE_SOUTENANCE.md")
+    webbrowser.open("http://127.0.0.1:8560")
+
+
 if __name__ == "__main__":
     if "stop" in sys.argv:
         if live():
             flag.touch()
+            for _ in range(60):
+                if not pid.exists():
+                    break
+                time.sleep(0.25)
+            else:
+                sys.exit("Arrêt non confirmé. Vérifiez la fenêtre de lancement.")
+        print("Aucune session LinguaBridge active.")
         sys.exit()
     if live():
-        sys.exit("Session déjà active")
+        print("Session déjà active sur http://127.0.0.1:8560")
+        open_demo("talk" in sys.argv)
+        sys.exit()
     for port in (8160, 8560):
         with socket.socket() as s:
-            s.bind(("127.0.0.1", port))
+            try:
+                s.bind(("127.0.0.1", port))
+            except OSError:
+                sys.exit(f"Port {port} indisponible. Aucun processus tiers arrêté.")
     flag.unlink(missing_ok=True)
     pid.write_text(str(os.getpid()))
     children = []
@@ -63,13 +84,11 @@ if __name__ == "__main__":
             + "/demo.txt",
             flush=True,
         )
-        if not os.getenv("LB_HEADLESS"):
-            webbrowser.open("http://127.0.0.1:8560")
-            if "talk" in sys.argv:
-                webbrowser.open("http://127.0.0.1:8160/docs")
-                os.startfile(root / "GUIDE_SOUTENANCE.md")
+        open_demo("talk" in sys.argv)
         while not flag.exists() and all(p.poll() == None for p in children):
             time.sleep(0.4)
+        if not flag.exists():
+            sys.exit("Un service LinguaBridge s’est arrêté prématurément.")
     finally:
         for p in reversed(children):
             if p.poll() == None:

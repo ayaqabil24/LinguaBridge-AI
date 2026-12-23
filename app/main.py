@@ -14,7 +14,7 @@ load_dotenv()
 from . import store, nlp
 
 key = store.init()
-app = FastAPI(title="LinguaBridge AI", version="0.9.1", contact={"name": "Aya Qabil"})
+app = FastAPI(title="LinguaBridge AI", version="1.0.0", contact={"name": "Aya Qabil"})
 v = "/api/v1/"
 counts = Counter()
 limits = defaultdict(deque)

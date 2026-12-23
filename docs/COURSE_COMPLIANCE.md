@@ -42,3 +42,29 @@ Démarche conseillée | Sujet p.3–4 | Besoins, acteurs, architecture, séquenc
 Contrôle de version | Sujet p.4 | Historique Git local, dépôt distant différé sur instruction | CHANGELOG.md | git log | Local uniquement
 
 La limite de 50 lignes, les trois rôles JWT, le choix de SQLite, les quatre niveaux de priorité, Docker et les 18 diapositives relèvent des choix de réalisation ou du cahier des charges complémentaire. Le sujet fixe les trois acteurs mais ne prescrit pas JWT. Les autres supports pédagogiques ne sont pas reconstitués.
+
+## Matrice détaillée des fonctions
+
+Les supports TALN retrouvés dans Téléchargements et Documents complètent les notions du module. Ils n’ajoutent pas d’obligations au projet 16. Le résumé du chapitre 4 consacré à Oracle et les supports Big Data sont hors sujet.
+
+Notion | Support et pages physiques | Fichier et fonctions | Vérification
+---|---|---|---
+Traitement des langues | Projet 16 p.36–37, Chapitre1_TALN_support.pdf p.3–7 | app/nlp.py, analyze, detect et translate | test_models, test_destinations
+Segmentation en unités | Chapitre1_TALN_support.pdf p.5 et 9, Chapitre4_Seance1_RNN_LSTM.pdf p.13 et 57 | app/nlp.py, mt et translate, SentencePiece | modèles Transformer, aucun RNN revendiqué
+Classification de sentiment | Chapitre3_Seance1_Outils_Classification.pdf p.1–2, Chapitre1_TALN_support.pdf p.7 | app/nlp.py, sa et sentiment | test_models et public_predictions.csv
+Matrices de confusion | Chapitre3_Seance1_Outils_Classification.pdf p.74–75 | evaluate_public.py, report et evaluate.py | public_metrics.json et confusion_matrices.png
+API et validation | Chapitre 4 partie 1 p.4–11 et 16–17 | app/main.py, Message, Batch, register, process, batch et invalid | test_routes, test_invalid, test_size
+Authentification et rôles | Projet p.3, 36–37 | app/main.py, login, identity, admin, create, update et configure | test_admin_only, test_admin_cycle
+Persistance et statistiques | Projet p.36 | app/store.py, init, save et history, app/main.py, stats | test_permissions, test_isolation, docker_smoke.py
+Observabilité et gestion des erreurs | Chapitre 4 partie 1 p.11 | app/main.py, monitor, ready, health et models | test_limit et test_absent
+Prototype et comparaison | Projet p.37 | frontend/Home.py, api, result et table, frontend/csvtools.py, read et export | scenario.py
+Packaging et versions | Projet p.3–4 | launch.py, live, wait et open_demo, docker_build.py, build | Tests.cmd et evaluation/docker-smoke.txt
+
+### Supports non retrouvés sous les noms demandés
+
+- Dev App IA.pdf
+- Dev App IA(1).pdf
+- Dev App IA(20261222-012538).pdf
+- Chapitre_4_Developpement_APIs_Intelligentes.pdf
+- Chapitre_5_Applications_interactives_et_prototypage_rapide.pdf
+- Chapitre_6_Packaging_Versionnement_Reutilisation.pdf

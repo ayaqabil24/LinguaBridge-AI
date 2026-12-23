@@ -12,3 +12,13 @@ __pycache__/
 *.part
 
 docs/cours/
+FINAL_DELIVERY/
+*.onnx
+*.bin
+*.safetensors
+*.pem
+*.key
+demo.txt
+*.sqlite*
+*.jsonl
+*.parquet

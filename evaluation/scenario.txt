@@ -1,0 +1,13 @@
+accueil
+debut
+arabe
+comparaison
+italien
+CSV 6 valides, 1 erreur
+lot
+historique
+dashboard
+modeles
+traduction
+administration
+swagger
