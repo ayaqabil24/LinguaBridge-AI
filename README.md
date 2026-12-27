@@ -82,3 +82,15 @@ Docker facultatif après téléchargement des poids, depuis PowerShell via `.\.e
 - [Conformité au cours](docs/COURSE_COMPLIANCE.md), [rapport](reports/LinguaBridge_AI_Rapport.pdf), [présentation](presentations/LinguaBridge_AI_Soutenance.pdf), [audit](FINAL_AUDIT.md).
 - Le dépôt inclut le corpus synthétique et les résultats des jeux publics, sans texte brut externe. Le jeu [MASSIVE](https://huggingface.co/datasets/AmazonScience/massive) concerne les intentions et ne fournit pas les références de priorité recherchées. Aucun droit de redistribution des poids n’est présumé.
 - [Guide oral PDF](docs/Guide_Soutenance.pdf) avec 40 questions et réponses · [Version et limites](RELEASE.md) · [Scénario vérifié](evaluation/scenario.txt).
+
+
+## Flux de traitement et vérification
+
+```mermaid
+flowchart LR
+  Streamlit --> FastAPI
+  FastAPI --> Traduction --> Sentiment
+  FastAPI --> SQLite
+```
+
+Pour vérifier une traduction, comparer les deux textes et leurs scores dans la même fiche avant de décider du niveau de priorité. Les comptes de démonstration et la base locale restent hors du dépôt.
